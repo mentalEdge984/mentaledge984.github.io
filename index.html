@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Del Nero | SOC analyst in training</title>
+<meta name="description" content="Nick Del Nero, SOC analyst in training. GitHub, LinkedIn, YouTube and security tools.">
+<meta name="theme-color" content="#0d0221">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee&family=Mr+Dafoe&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0d0221; --deep:#12061f; --violet:#3b0a6b; --cyan:#21e6ff; --pink:#ff2bd6;
+  --yellow:#fff35c; --orange:#ff9a3d; --text:#f3eaff; --muted:#c9b8e8;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.55 "Audiowide",system-ui,sans-serif;overflow-x:hidden;
+  background:linear-gradient(180deg,#0d0221 0%,#2a0845 45%,#8a0f6b 72%,#ff6a3d 100%) fixed}
+/* synthwave backdrop: sun + perspective grid */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sun{position:absolute;left:50%;bottom:30vh;width:min(70vw,420px);aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;
+  background:linear-gradient(#fff35c,#ff9a3d 50%,#ff2d95);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 46% no-repeat;
+          mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px) bottom/100% 55% no-repeat,linear-gradient(#000,#000) top/100% 46% no-repeat;
+  filter:drop-shadow(0 0 40px #ff2d95)}
+.grid{position:absolute;left:-50%;right:-50%;bottom:0;height:30vh;background:
+  linear-gradient(transparent 0 92%,var(--pink) 92%) 0 0/100% 40px,
+  linear-gradient(90deg,transparent 0 96%,var(--pink) 96%) 0 0/60px 100%,
+  linear-gradient(#2a0845,#0d0221);
+  transform:perspective(300px) rotateX(55deg);transform-origin:top;border-top:3px solid var(--pink);
+  box-shadow:0 -6px 30px var(--pink);animation:drive 1.2s linear infinite}
+@keyframes drive{to{background-position:0 40px,0 0,0 0}}
+.stars{position:absolute;inset:0 0 40vh;background-image:
+  radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 60%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 55% 15%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 40%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 20% 80%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 65% 70%,#fff 50%,transparent 51%);opacity:.8}
+/* scanlines */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+main{max-width:560px;margin:0 auto;padding:28px 18px 64px;position:relative}
+.card{background:rgba(13,2,33,.82);border:3px solid var(--cyan);border-radius:22px;padding:22px 18px 26px;
+  box-shadow:0 0 0 6px var(--deep),0 0 26px rgba(33,230,255,.55),inset 0 0 24px rgba(255,43,214,.25);backdrop-filter:blur(3px)}
+.who{display:flex;gap:14px;align-items:center}
+.avatar{flex:0 0 96px;height:110px;border-radius:16px;border:3px solid var(--pink);background:linear-gradient(135deg,#8ff6ff,#1a6bd6);
+  box-shadow:0 0 18px rgba(255,43,214,.6);overflow:hidden}
+.avatar svg{width:100%;height:100%;display:block}
+.prompt{font:12px/1.4 "Press Start 2P",monospace;color:var(--cyan)}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font:400 clamp(30px,9vw,44px)/1.05 "Bungee",Impact,sans-serif;margin:6px 0 0;letter-spacing:1px;
+  color:transparent;background:linear-gradient(#fff 0%,#8fe3ff 38%,#1c3fa8 50%,#2b0f4d 52%,#ff7bd5 72%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px var(--cyan);
+  filter:drop-shadow(3px 4px 0 var(--deep)) drop-shadow(0 0 10px rgba(33,230,255,.6));position:relative}
+.script{font:400 clamp(34px,10vw,48px)/1 "Mr Dafoe",cursive;color:#ffd6f5;margin:10px 0 0 4px;transform:rotate(-5deg);
+  text-shadow:0 0 6px var(--pink),0 0 18px var(--pink),3px 3px 0 var(--deep)}
+.tag{color:var(--muted);font-size:14px;margin:16px 0 20px}
+.tag b{color:var(--yellow);font-weight:400}
+/* glitch on the name */
+h1.glitch::before,h1.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;-webkit-text-stroke:0;opacity:0}
+h1.glitch::before{color:var(--pink);animation:g1 4s infinite}
+h1.glitch::after{color:var(--cyan);animation:g2 4s infinite}
+@keyframes g1{0%,90%,100%{opacity:0}91%{opacity:.85;transform:translate(-3px,1px);clip-path:inset(10% 0 55% 0)}93%{opacity:.85;transform:translate(3px,-1px);clip-path:inset(60% 0 10% 0)}}
+@keyframes g2{0%,92%,100%{opacity:0}93%{opacity:.85;transform:translate(3px,0);clip-path:inset(30% 0 40% 0)}95%{opacity:.85;transform:translate(-2px,1px);clip-path:inset(5% 0 75% 0)}}
+/* buttons */
+.links{display:grid;gap:14px;margin:8px 0 28px}
+.btn{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--text);
+  font:14px/1.2 "Press Start 2P",monospace;letter-spacing:.5px;background:linear-gradient(90deg,rgba(18,6,31,.95),rgba(59,10,107,.9));
+  border:3px solid var(--c);box-shadow:0 0 0 4px var(--deep),0 0 16px var(--c);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.btn small{display:block;font:12px/1.4 "Audiowide",sans-serif;color:var(--muted);margin-top:6px;letter-spacing:0}
+.btn .ico{flex:0 0 42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:var(--deep);font:14px "Press Start 2P",monospace}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 4px var(--deep),0 0 30px var(--c),0 0 60px var(--c);outline:none}
+.btn:hover::before,.btn:focus-visible::before{transition:transform .6s;transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.gh{--c:var(--cyan)} .li{--c:#4aa8ff} .yt{--c:#ff3b5c}
+h2{font:400 13px/1.4 "Press Start 2P",monospace;color:var(--yellow);margin:0 0 14px;text-shadow:0 0 8px rgba(255,243,92,.6)}
+.tools{display:grid;gap:12px}
+.tool{display:block;text-decoration:none;color:var(--text);padding:14px 16px;border-radius:12px;border:2px solid rgba(255,43,214,.6);
+  background:rgba(18,6,31,.85);transition:border-color .15s,box-shadow .15s,transform .15s}
+.tool:hover,.tool:focus-visible{border-color:var(--pink);box-shadow:0 0 18px rgba(255,43,214,.6);transform:translateX(4px);outline:none}
+.tool strong{font:400 16px "Bungee",sans-serif;color:var(--cyan)}
+.tool span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.wip{font:9px "Press Start 2P",monospace;background:var(--yellow);color:var(--deep);padding:3px 6px;border-radius:6px;margin-left:8px;vertical-align:3px}
+footer{text-align:center;margin-top:26px;font:10px/1.8 "Press Start 2P",monospace;color:var(--muted)}
+footer .heart{color:var(--pink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="grid"></div></div>
+<main>
+  <section class="card">
+    <div class="who">
+      <div class="avatar"><svg viewBox="860 570 140 180" role="img" aria-label="Cartoon of Nick"><path d="M866,745 Q870,690 928,684 Q986,690 994,745 Z" fill="#1c1c22" stroke="#12061f" stroke-width="4"/><path d="M888,700 Q928,722 968,700" fill="none" stroke="#3a3a46" stroke-width="5"/><line x1="912" y1="712" x2="910" y2="738" stroke="#dfe6f0" stroke-width="3"/><line x1="944" y1="712" x2="946" y2="738" stroke="#dfe6f0" stroke-width="3"/><circle cx="928" cy="742" r="10" fill="#ff9a3d"/><ellipse cx="928" cy="636" rx="54" ry="50" fill="#efc39c" stroke="#12061f" stroke-width="4"/><path d="M875,630 Q874,690 928,700 Q982,690 981,630 Q972,664 946,668 Q928,660 910,668 Q884,664 875,630 Z" fill="#3a2b22" stroke="#12061f" stroke-width="3"/><g fill="#9a9a9a"><circle cx="905" cy="684" r="2"/><circle cx="925" cy="692" r="2"/><circle cx="945" cy="686" r="2"/><circle cx="915" cy="676" r="1.6"/><circle cx="938" cy="678" r="1.6"/><circle cx="960" cy="674" r="1.6"/></g><path d="M906,664 Q928,654 950,664 Q928,660 906,664 Z" fill="#3a2b22" stroke="#12061f" stroke-width="3"/><path d="M912,670 Q928,684 944,670 Z" fill="#ffffff" stroke="#12061f" stroke-width="3"/><path d="M874,628 Q872,584 928,582 Q984,584 982,628 Q974,602 950,598 Q928,606 904,598 Q882,602 874,628 Z" fill="#2a1d15" stroke="#12061f" stroke-width="4"/><path d="M893,618 Q908,610 921,616" fill="none" stroke="#2a1d15" stroke-width="6" stroke-linecap="round"/><path d="M935,616 Q948,610 963,618" fill="none" stroke="#2a1d15" stroke-width="6" stroke-linecap="round"/><ellipse cx="909" cy="634" rx="15" ry="13" fill="#ffffff" stroke="#12061f" stroke-width="2.5"/><ellipse cx="947" cy="634" rx="15" ry="13" fill="#ffffff" stroke="#12061f" stroke-width="2.5"/><circle cx="912" cy="635" r="4.5" fill="#12061f"/><circle cx="950" cy="635" r="4.5" fill="#12061f"/><rect x="889" y="622" width="38" height="25" rx="5" fill="#a8e6ff" fill-opacity="0.18" stroke="#5a5f6b" stroke-width="2.5"/><rect x="929" y="622" width="38" height="25" rx="5" fill="#a8e6ff" fill-opacity="0.18" stroke="#5a5f6b" stroke-width="2.5"/><line x1="889" y1="623" x2="967" y2="623" stroke="#3a3f4b" stroke-width="4"/><line x1="875" y1="628" x2="889" y2="626" stroke="#3a3f4b" stroke-width="3"/><line x1="967" y1="626" x2="981" y2="628" stroke="#3a3f4b" stroke-width="3"/><path d="M926,646 Q921,656 930,657" fill="none" stroke="#b07a55" stroke-width="3" stroke-linecap="round"/><ellipse cx="874" cy="640" rx="7" ry="11" fill="#efc39c" stroke="#12061f" stroke-width="3"/></svg></div>
+      <div>
+        <div class="prompt" id="typed">&gt; whoami</div>
+        <h1 class="glitch" data-text="NICK DEL NERO">NICK DEL NERO</h1>
+      </div>
+    </div>
+    <p class="script">Route Access</p>
+    <p class="tag">SOC analyst in training · <b>Security+</b> · homelab, CTFs and too many sticker packs</p>
+
+    <nav class="links" aria-label="Find me online">
+      <a class="btn gh" href="https://github.com/mentalEdge984"><span class="ico" aria-hidden="true">&lt;/&gt;</span><span>GitHub<small>@mentalEdge984 · my tools and code</small></span></a>
+      <a class="btn li" href="https://www.linkedin.com/in/nicholas-del-nero-08b447110"><span class="ico" aria-hidden="true">in</span><span>LinkedIn<small>let's connect</small></span></a>
+      <a class="btn yt" href="https://www.youtube.com/@neckbeard777_or_just_nick"><span class="ico" aria-hidden="true">&#9654;</span><span>YouTube<small>@neckbeard777_or_just_nick</small></span></a>
+    </nav>
+
+    <h2>&gt; ls ./tools</h2>
+    <div class="tools">
+      <a class="tool" href="https://github.com/mentalEdge984/ReconIQ"><strong>ReconIQ</strong><span>Network recon that finds known CVEs and ranks them by how likely they are to get exploited.</span></a>
+      <a class="tool" href="https://github.com/mentalEdge984/grumpynum"><strong>GrumpyNum</strong><span>Subdomain enumeration. Loud on purpose. He's angry.</span></a>
+      <a class="tool" href="https://github.com/mentalEdge984/Gridwalk"><strong>Gridwalk</strong><span>A fast, no-frills port scanner.</span></a>
+      <a class="tool" href="https://github.com/mentalEdge984/DBF3000"><strong>DBF 3000</strong><span>Web directory brute forcer with a calibration check to cut false hits.</span></a>
+      <div class="tool"><strong>Sidekick</strong><span class="wip">IN THE LAB</span><span>A log-watching sidekick for small-business SOC work. Repo coming soon.</span></div>
+    </div>
+  </section>
+  <footer>Scanned my sticker? <span class="heart">&#9829;</span> Say hi.<br>&copy; Nick Del Nero</footer>
+</main>
+<script>
+/* typing effect; the page works the same with JavaScript off */
+(function(){
+  var el=document.getElementById('typed'); if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lines=['> whoami','> cat role.txt','> ./connect.sh'],li=0,ci=0,del=false;
+  function tick(){
+    var t=lines[li]; el.innerHTML=t.slice(0,ci).replace(/>/g,'&gt;')+'<span class="cursor"></span>';
+    if(!del&&ci<t.length){ci++;setTimeout(tick,90)}
+    else if(!del){del=true;setTimeout(tick,1600)}
+    else if(ci>2){ci--;setTimeout(tick,40)}
+    else{del=false;li=(li+1)%lines.length;setTimeout(tick,200)}
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
